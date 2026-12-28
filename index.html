@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VoiceScribe – Speech to text for Windows</title>
-<meta name="description" content="Turn microphone recordings and audio files into editable text in seconds. One-time €3.99 on the Microsoft Store.">
+<meta name="description" content="Turn your voice, recordings and videos into text on your Windows PC. Works offline. One-time purchase on the Microsoft Store, no subscription.">
 <meta property="og:title" content="VoiceScribe – Just talk. VoiceScribe does the typing.">
-<meta property="og:description" content="Speech to text for Windows. One-time €3.99, no subscription.">
+<meta property="og:description" content="Speech to text for Windows. Works offline. Buy once, no subscription.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316161A'/%3E%3Cpath d='M9 12v8M13 9v14M17 13v6M21 10v12M25 14v4' stroke='%231F4BD8' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -57,7 +57,6 @@ h3{margin:0;font-size:18px;font-weight:600}
 .step b{font-family:'Space Grotesk',sans-serif;font-size:44px;color:var(--accent);line-height:1}
 .pricing{background:var(--ink);color:var(--bg);border-radius:24px;padding:56px 40px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;margin-bottom:96px}
 .pricing p{margin:0;font-size:17px;line-height:1.55;color:#C9C6BF}
-.big{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:64px;line-height:1}
 footer{border-top:1px solid var(--line)}
 footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#5A5960}
 footer nav{gap:20px}
@@ -71,17 +70,45 @@ footer nav{gap:20px}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
 </style>
 
-<!-- Microsoft UET tag -->
-<script>(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti:"343291617",enableAutoSpaTracking: true});</script>
-<!-- Consent Mode: denied by default, granted only after the visitor accepts -->
+<!-- Ad measurement. Nothing is loaded until the visitor accepts. -->
 <script>
+var VS_UET = '343291617';   // Microsoft Advertising
+var VS_GOOGLE_ID = '';      // Google Ads: 'AW-1234567890'
+var VS_GOOGLE_LABEL = '';   // Google Ads conversion label: 'AbCdEfGh'
+// Adding Google asks everyone again: an earlier yes covered Microsoft only
+var VS_KEY = VS_GOOGLE_ID ? 'vs_consent_google' : 'vs_consent';
+var vsLoaded = false;
 window.uetq = window.uetq || [];
-window.uetq.push('consent', 'default', {'ad_storage': 'denied'});
-try {
-  if (localStorage.getItem('vs_consent') === 'granted') {
-    window.uetq.push('consent', 'update', {'ad_storage': 'granted'});
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+function vsScript(src, onload){
+  var n = document.createElement('script');
+  n.async = true; n.src = src; if (onload) n.onload = onload;
+  document.head.appendChild(n);
+}
+function vsLoadAds(){
+  if (vsLoaded) return;
+  vsLoaded = true;
+  window.uetq.push('consent', 'default', {'ad_storage': 'granted'});
+  vsScript('https://bat.bing.net/bat.js?ti=' + VS_UET, function(){
+    var o = {ti: VS_UET, enableAutoSpaTracking: true, ts: Date.now(), q: window.uetq};
+    window.uetq = new UET(o);
+    window.uetq.push('pageLoad');
+  });
+  if (VS_GOOGLE_ID) {
+    gtag('consent', 'default', {ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'denied'});
+    gtag('js', new Date());
+    gtag('config', VS_GOOGLE_ID);
+    vsScript('https://www.googletagmanager.com/gtag/js?id=' + VS_GOOGLE_ID);
   }
-} catch (e) {}
+}
+// Counts a click on a Microsoft Store button as a Google Ads conversion
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[href*="apps.microsoft.com"]');
+  if (a && vsLoaded && VS_GOOGLE_ID && VS_GOOGLE_LABEL) {
+    gtag('event', 'conversion', {send_to: VS_GOOGLE_ID + '/' + VS_GOOGLE_LABEL, transport_type: 'beacon'});
+  }
+});
 </script>
 </head>
 <body>
@@ -95,7 +122,7 @@ VoiceScribe</a>
 <a href="#features">Features</a>
 <a href="#how">How it works</a>
 <a href="#pricing">Pricing</a>
-<a class="btn btn-dark" href="https://apps.microsoft.com/detail/9ngklbtr55rv?hl=de-DE&gl=DE">Get it on the Store</a>
+<a class="btn btn-dark" href="https://apps.microsoft.com/detail/9ngklbtr55rv">Get it on the Store</a>
 </nav>
 </div>
 </header>
@@ -105,12 +132,12 @@ VoiceScribe</a>
 <div class="hero-text">
 <span class="pill">For Windows · On the Microsoft Store</span>
 <h1>Just talk.<br>VoiceScribe<br>does the typing.</h1>
-<p class="lead">Turn microphone recordings and audio files into editable text in seconds. Perfect for lecture notes, meetings, interviews and voice memos.</p>
+<p class="lead">Turn your voice, recordings and videos into text, entirely on your PC. Nothing is uploaded. Made for lecture notes, meetings, interviews and voice memos.</p>
 <div class="cta-row">
-<a class="btn" href="https://apps.microsoft.com/detail/9ngklbtr55rv?hl=de-DE&gl=DE">
+<a class="btn" href="https://apps.microsoft.com/detail/9ngklbtr55rv">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
 Download from Microsoft Store</a>
-<span class="price-note">One-time <strong>€3.99</strong> · no subscription</span>
+<span class="price-note"><strong>One-time purchase</strong> · no subscription</span>
 </div>
 </div>
 <div class="mock-wrap">
@@ -127,10 +154,14 @@ Download from Microsoft Store</a>
 <div class="wrap">
 <h2 style="max-width:640px">Everything you need. Nothing you don't.</h2>
 <div class="grid">
-<div class="card"><div class="num">01</div><h3>Live recording</h3><p>Speak into your mic and your text is ready when you stop.</p></div>
-<div class="card"><div class="num">02</div><h3>Upload files</h3><p>Pick an audio file or drag and drop it into the window.</p></div>
-<div class="card"><div class="num">03</div><h3>Choose a language</h3><p>Transcribe in English, Turkish and many other languages.</p></div>
-<div class="card"><div class="num">04</div><h3>Copy and save</h3><p>Copy the text in one click or save it as a TXT file.</p></div>
+<div class="card"><div class="num">01</div><h3>Works offline</h3><p>Your audio is turned into text on your own PC. Nothing is uploaded.</p></div>
+<div class="card"><div class="num">02</div><h3>Dictate anywhere</h3><p>Press a shortcut in any app, speak, and the text appears where your cursor is.</p></div>
+<div class="card"><div class="num">03</div><h3>Record meetings</h3><p>Capture your microphone, your PC's audio, or both.</p></div>
+<div class="card"><div class="num">04</div><h3>Live preview</h3><p>Watch the text appear while you speak.</p></div>
+<div class="card"><div class="num">05</div><h3>Who said what</h3><p>Speakers are separated automatically in meetings and interviews.</p></div>
+<div class="card"><div class="num">06</div><h3>Audio and video files</h3><p>Drop in MP3, WAV, M4A, MP4, MOV, MKV and more, one at a time or in batches.</p></div>
+<div class="card"><div class="num">07</div><h3>Many languages</h3><p>Transcribe in English, Turkish and many other languages, or translate to English.</p></div>
+<div class="card"><div class="num">08</div><h3>Copy and export</h3><p>Copy the text, or save it as TXT, Word, SRT or WebVTT subtitles.</p></div>
 </div>
 </div>
 </section>
@@ -138,7 +169,7 @@ Download from Microsoft Store</a>
 <section class="wrap sec" id="how">
 <h2>Text in three steps.</h2>
 <div class="steps">
-<div class="step"><b>1</b><h3>Record or upload</h3><p>Start a recording from your microphone or add an existing audio file.</p></div>
+<div class="step"><b>1</b><h3>Record or upload</h3><p>Start a recording from your microphone or add an audio or video file.</p></div>
 <div class="step"><b>2</b><h3>Pick the language</h3><p>Choose the spoken language and let VoiceScribe turn it into text.</p></div>
 <div class="step"><b>3</b><h3>Use it</h3><p>Copy the text, edit it, or save it as a file.</p></div>
 </div>
@@ -147,12 +178,11 @@ Download from Microsoft Store</a>
 <section class="wrap" id="pricing">
 <div class="pricing">
 <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:12px">
-<h2>For the price of a coffee,<br>unlimited transcription.</h2>
-<p>Buy once, use it with your Microsoft account. No monthly fees.</p>
+<h2>Buy once.<br>No monthly fees.</h2>
+<p>A one-time purchase on the Microsoft Store, tied to your Microsoft account. The Store shows the current price in your currency.</p>
 </div>
 <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
-<span class="big">€3.99</span>
-<a class="btn" href="https://apps.microsoft.com/detail/9ngklbtr55rv?hl=de-DE&gl=DE">Download from Microsoft Store</a>
+<a class="btn" href="https://apps.microsoft.com/detail/9ngklbtr55rv">Download from Microsoft Store</a>
 </div>
 </div>
 </section>
@@ -162,6 +192,7 @@ Download from Microsoft Store</a>
 <div class="wrap">
 <span>© 2026 WhiteLife · VoiceScribe</span>
 <nav>
+<a href="impressum.html">Impressum</a>
 <a href="privacy.html">Privacy</a>
 <button class="linkbtn" type="button" onclick="vsShowCookie()">Cookie settings</button>
 <a href="mailto:lotus00a@gmail.com">Contact</a>
@@ -179,7 +210,7 @@ hs.forEach(function(h,i){var s=document.createElement('span');s.style.height=h+'
 
 <!-- Cookie banner -->
 <div id="vs-cookie" role="dialog" aria-label="Cookie consent">
-We use cookies from Microsoft Advertising to measure how well our ads work. Nothing is tracked unless you accept.
+We use cookies from Microsoft Advertising<span id="vs-google" hidden> and Google Ads</span> to measure how well our ads work. Nothing is tracked unless you accept.
 <a href="privacy.html">Privacy policy</a>
 <div class="row">
 <button class="no" type="button" onclick="vsConsent(false)">Decline</button>
@@ -187,19 +218,22 @@ We use cookies from Microsoft Advertising to measure how well our ads work. Noth
 </div>
 </div>
 <script>
+if (VS_GOOGLE_ID) document.getElementById('vs-google').hidden = false;
 function vsConsent(ok){
-  var v = ok ? 'granted' : 'denied';
-  try { localStorage.setItem('vs_consent', v); } catch (e) {}
-  window.uetq = window.uetq || [];
-  window.uetq.push('consent', 'update', {'ad_storage': v});
+  try { localStorage.setItem(VS_KEY, ok ? 'granted' : 'denied'); } catch (e) {}
   document.getElementById('vs-cookie').style.display = 'none';
+  if (ok) vsLoadAds();
+  else if (vsLoaded) location.reload(); // stops tags that were already running
 }
 function vsShowCookie(){
   document.getElementById('vs-cookie').style.display = 'block';
 }
-try {
-  if (!localStorage.getItem('vs_consent')) vsShowCookie();
-} catch (e) { vsShowCookie(); }
+(function(){
+  var v = null;
+  try { v = localStorage.getItem(VS_KEY); } catch (e) {}
+  if (v === 'granted') vsLoadAds();
+  else if (!v) vsShowCookie();
+})();
 </script>
 </body>
 </html>
